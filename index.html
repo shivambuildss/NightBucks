@@ -1,370 +1,700 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nightbucks | Coffee The Best For You</title>
-    
-    <!-- Google Fonts: Poppins -->
+    <title>Nightbucks | Luxury Coffee Experience</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Material Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0&display=swap" rel="stylesheet" />
-    
-    <!-- AOS Animation CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL,GRAD,opsz@300,1,0,24&display=swap" rel="stylesheet" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
                     },
                     colors: {
                         brand: {
-                            dark: '#2c1810',
-                            light: '#e8dbce',
-                            accent: '#c9a98c',
-                            card: 'rgba(255, 255, 255, 0.4)',
+                            bg: '#E5D6C5',
+                            bg2: '#DBC7B0',
+                            primary: '#1F110B',
+                            accent: '#F9F6F0',
+                            card: 'rgba(249, 246, 240, 0.65)',
                         }
                     },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
                     boxShadow: {
-                        'glass': '0 8px 32px 0 rgba(140, 100, 60, 0.15)',
+                        'luxury': '0 30px 60px -15px rgba(31, 17, 11, 0.1)',
+                        'luxury-hover': '0 40px 80px -20px rgba(31, 17, 11, 0.15)',
                     }
                 }
             }
         }
     </script>
-    
+
     <style>
+        :root {
+            --brand-primary: #1F110B;
+        }
+
         body {
-            background-color: #d6c5b3;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(220, 205, 190, 0.6) 0%, transparent 50%),
-                radial-gradient(circle at 85% 30%, rgba(200, 180, 160, 0.5) 0%, transparent 50%),
-                radial-gradient(circle at 50% 80%, rgba(230, 215, 200, 0.5) 0%, transparent 50%);
-            background-attachment: fixed;
-            color: #2c1810;
+            background-color: #E5D6C5;
+            color: #1F110B;
             overflow-x: hidden;
+            /* SVG Noise Texture for Luxury Grain */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        .glass-card {
-            background: rgba(252, 245, 238, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E5D6C5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(31, 17, 11, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(31, 17, 11, 0.5);
+        }
+
+        .glass-panel {
+            background: rgba(249, 246, 240, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
-        }
-        
-        .floating {
-            animation: floating 6s ease-in-out infinite;
-        }
-        
-        .floating-delayed {
-            animation: floating 7s ease-in-out 2s infinite;
         }
 
-        @keyframes floating {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
+        /* Typography Utilities */
+        .text-balance {
+            text-wrap: balance;
+        }
+
+        /* Magnetic Button Container */
+        .magnetic-wrap {
+            display: inline-block;
+            cursor: pointer;
         }
         
-        /* Mobile Menu */
-        #mobile-menu {
-            transition: all 0.3s ease-in-out;
+        .magnetic-item {
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
         }
+
+        /* Hide Scrollbar for Masonry */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Fancy Form Inputs */
+        .input-luxury {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(31, 17, 11, 0.2);
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        .input-luxury:focus {
+            outline: none;
+            border-bottom-color: #1F110B;
+        }
+        
+        /* Initial states for GSAP */
+        .gsap-reveal { opacity: 0; transform: translateY(40px); }
+        .gsap-scale { opacity: 0; transform: scale(0.9); }
     </style>
 </head>
-<body class="antialiased min-h-screen relative">
+<body class="selection:bg-brand-primary selection:text-brand-accent font-sans">
+
+    <!-- Ambient Background Gradients -->
+    <div class="fixed inset-0 pointer-events-none z-[-1]">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-white/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-[#DBC7B0]/60 rounded-full blur-[120px]"></div>
+    </div>
 
     <!-- Navigation -->
-    <nav class="max-w-7xl mx-auto px-6 py-6 md:py-8 flex justify-between items-center relative z-50" data-aos="fade-down">
-        <div class="flex items-center gap-2 font-bold text-2xl tracking-tight z-50">
-            Nightbucks <span class="material-symbols-outlined text-3xl">coffee</span>
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-500 py-6 px-8 md:px-16 flex justify-between items-center">
+        <div class="font-serif italic font-bold text-3xl tracking-tight z-50 magnetic-wrap">
+            <span class="magnetic-item block">Nightbucks.</span>
         </div>
-        
-        <!-- Desktop Links -->
-        <div class="hidden lg:flex items-center gap-10 text-sm font-medium">
-            <a href="#" class="border-b-2 border-brand-dark pb-1">Home</a>
-            <a href="#" class="hover:opacity-70 transition-opacity">Coffee Menu</a>
-            <a href="#" class="hover:opacity-70 transition-opacity">About Us</a>
-            <a href="#" class="hover:opacity-70 transition-opacity">Contact Us</a>
-        </div>
-        
-        <button class="hidden lg:block bg-brand-dark text-white px-8 py-3 rounded-full text-sm font-medium shadow-lg hover:bg-black transition-colors z-50">
-            Coffee Shop
-        </button>
 
-        <!-- Mobile Menu Button -->
-        <button id="menu-btn" class="block lg:hidden text-brand-dark z-50 focus:outline-none">
-            <span class="material-symbols-outlined text-3xl">menu</span>
+        <div class="hidden lg:flex items-center gap-12 text-sm font-semibold tracking-wide uppercase">
+            <a href="#" class="nav-link relative overflow-hidden group">
+                <span class="block transition-transform duration-500 group-hover:-translate-y-full">Home</span>
+                <span class="absolute inset-0 translate-y-full transition-transform duration-500 group-hover:translate-y-0">Home</span>
+            </a>
+            <a href="#menu" class="nav-link relative overflow-hidden group">
+                <span class="block transition-transform duration-500 group-hover:-translate-y-full">Menu</span>
+                <span class="absolute inset-0 translate-y-full transition-transform duration-500 group-hover:translate-y-0">Menu</span>
+            </a>
+            <a href="#story" class="nav-link relative overflow-hidden group">
+                <span class="block transition-transform duration-500 group-hover:-translate-y-full">Our Story</span>
+                <span class="absolute inset-0 translate-y-full transition-transform duration-500 group-hover:translate-y-0">Our Story</span>
+            </a>
+            <a href="#gallery" class="nav-link relative overflow-hidden group">
+                <span class="block transition-transform duration-500 group-hover:-translate-y-full">Gallery</span>
+                <span class="absolute inset-0 translate-y-full transition-transform duration-500 group-hover:translate-y-0">Gallery</span>
+            </a>
+        </div>
+
+        <div class="hidden lg:block magnetic-wrap">
+            <a href="#reserve" class="magnetic-item inline-flex items-center justify-center bg-brand-primary text-brand-accent px-8 py-3.5 rounded-full text-sm font-bold tracking-wide shadow-luxury hover:bg-black transition-colors">
+                Book a Table
+            </a>
+        </div>
+
+        <button id="menu-btn" class="block lg:hidden z-50 p-2">
+            <div class="w-6 h-0.5 bg-brand-primary mb-1.5 transition-all"></div>
+            <div class="w-6 h-0.5 bg-brand-primary mb-1.5 transition-all"></div>
+            <div class="w-4 h-0.5 bg-brand-primary transition-all"></div>
         </button>
     </nav>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-[#e8dbce]/95 backdrop-blur-md z-40 flex flex-col justify-center items-center opacity-0 pointer-events-none">
-        <div class="flex flex-col items-center gap-8 text-xl font-medium">
-            <a href="#" class="border-b-2 border-brand-dark pb-1">Home</a>
-            <a href="#">Coffee Menu</a>
-            <a href="#">About Us</a>
-            <a href="#">Contact Us</a>
-            <button class="bg-brand-dark text-white px-10 py-4 mt-4 rounded-full text-lg shadow-xl">
-                Coffee Shop
-            </button>
-        </div>
-    </div>
+    <main class="relative">
 
-    <main class="max-w-7xl mx-auto px-6 relative">
-        
         <!-- Hero Section -->
-        <section class="flex flex-col lg:flex-row items-center mt-6 md:mt-24 mb-24 md:mb-32 relative">
-            <div class="w-full lg:w-1/2 z-10 text-center lg:text-left" data-aos="fade-right">
-                <h1 class="text-5xl md:text-7xl font-bold leading-[1.1] mb-6 md:mb-8">
-                    Coffee<br>
-                    <span class="opacity-80">The Best For You</span>
-                </h1>
+        <section class="min-h-screen flex items-center pt-24 px-8 md:px-16 relative overflow-hidden">
+            <div class="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 
-                <button class="bg-brand-dark text-white px-10 py-4 rounded-full font-medium shadow-xl hover:shadow-2xl hover:scale-105 transition-all mb-10 md:mb-12">
-                    View Menu
-                </button>
+                <div class="z-10 mt-12 lg:mt-0">
+                    <p class="gsap-hero text-sm font-bold tracking-[0.3em] uppercase mb-6 opacity-70">A Symphony of Flavors</p>
+                    <h1 class="gsap-hero font-serif text-6xl md:text-8xl lg:text-[7rem] leading-[1.05] text-balance mb-8">
+                        The Art of <br>
+                        <span class="italic text-brand-primary/80">Fine Coffee</span>
+                    </h1>
+                    <p class="gsap-hero text-lg md:text-xl text-brand-primary/70 max-w-lg mb-12 font-medium">
+                        Immerse yourself in a luxury coffee experience. We ethically source the world's rarest beans and roast them to absolute perfection.
+                    </p>
+                    
+                    <div class="gsap-hero flex items-center gap-6">
+                        <div class="magnetic-wrap">
+                            <a href="#menu" class="magnetic-item bg-brand-primary text-brand-accent px-10 py-5 rounded-full font-bold shadow-luxury flex items-center gap-3 group">
+                                Explore Menu
+                                <span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </a>
+                        </div>
+                        <a href="#story" class="font-bold border-b border-brand-primary pb-1 hover:text-brand-primary/60 hover:border-transparent transition-all">Discover Our Origins</a>
+                    </div>
+                </div>
+
+                <div class="relative h-[50vh] lg:h-[80vh] w-full flex justify-center items-center">
+                    <!-- Decorative circle -->
+                    <div class="absolute inset-0 flex justify-center items-center z-0 scale-90 md:scale-100">
+                        <div class="w-[300px] h-[300px] md:w-[500px] md:h-[500px] border border-brand-primary/10 rounded-full absolute"></div>
+                        <div class="w-[400px] h-[400px] md:w-[700px] md:h-[700px] border border-brand-primary/5 rounded-full absolute"></div>
+                    </div>
+                    
+                    <!-- Floating Coffee Image -->
+                    <div id="hero-img-wrap" class="relative z-10 w-[280px] md:w-[450px] lg:w-[550px] aspect-square rounded-full shadow-[0_40px_100px_-20px_rgba(0,0,0,0.3)] overflow-hidden">
+                        <img id="hero-img" src="assets/hero_latte_1782831465445.png" alt="Premium Latte Art" class="w-full h-full object-cover scale-110">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story (Split Layout) -->
+        <section id="story" class="py-32 px-4 md:px-8">
+            <div class="max-w-[1400px] mx-auto glass-panel rounded-[40px] overflow-hidden flex flex-col lg:flex-row shadow-luxury">
+                <div class="w-full lg:w-1/2 p-12 md:p-20 flex flex-col justify-center">
+                    <p class="gsap-reveal text-xs font-bold tracking-[0.2em] uppercase mb-4 opacity-60">Heritage</p>
+                    <h2 class="gsap-reveal font-serif text-4xl md:text-5xl lg:text-6xl mb-8 leading-tight">Mastering the <br><span class="italic">Craft Since 2014.</span></h2>
+                    
+                    <p class="gsap-reveal text-brand-primary/75 text-lg leading-relaxed mb-10 font-medium">
+                        What started as a passionate pursuit of the perfect espresso has blossomed into a sanctuary for true connoisseurs. We believe that coffee is more than a beverage; it is a ritual, an art form, and a moment of pure luxury.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-8 border-t border-brand-primary/10 pt-10">
+                        <div class="gsap-reveal">
+                            <h4 class="font-serif text-4xl mb-2">100<span class="text-xl">%</span></h4>
+                            <p class="text-xs font-bold uppercase tracking-widest opacity-60">Organic Beans</p>
+                        </div>
+                        <div class="gsap-reveal">
+                            <h4 class="font-serif text-4xl mb-2">36</h4>
+                            <p class="text-xs font-bold uppercase tracking-widest opacity-60">Single Origins</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 h-[50vh] lg:h-auto relative overflow-hidden">
+                    <img id="story-img" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1200&q=80" alt="Barista pouring coffee" class="absolute inset-0 w-full h-[120%] object-cover -top-[10%]">
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Collection -->
+        <section id="menu" class="py-32 px-8 md:px-16">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                    <div class="gsap-reveal max-w-2xl">
+                        <h2 class="font-serif text-5xl md:text-6xl mb-4">Signature <span class="italic">Collection</span></h2>
+                        <p class="text-brand-primary/70 text-lg">Curated selections crafted by our master baristas.</p>
+                    </div>
+                    <div class="gsap-reveal mt-6 md:mt-0 magnetic-wrap">
+                        <button class="magnetic-item border-2 border-brand-primary rounded-full px-8 py-3 font-bold text-sm hover:bg-brand-primary hover:text-brand-accent transition-colors">
+                            View Full Menu
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Item 1 -->
+                    <div class="gsap-card group relative">
+                        <div class="absolute inset-0 bg-brand-primary/5 rounded-[32px] transform group-hover:-translate-y-4 group-hover:scale-[1.02] transition-all duration-500 ease-out z-0"></div>
+                        <div class="relative z-10 glass-panel rounded-[32px] p-6 shadow-luxury transform transition-transform duration-500 ease-out h-full flex flex-col">
+                            <div class="relative rounded-2xl overflow-hidden mb-8 aspect-[4/3]">
+                                <div class="absolute inset-0 bg-brand-primary/10 group-hover:bg-transparent transition-colors z-10"></div>
+                                <img src="assets/caramel_macchiato_1782831963593.png" alt="Caramel Macchiato" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <span class="absolute top-4 left-4 z-20 bg-brand-accent text-brand-primary text-xs font-bold px-4 py-1.5 rounded-full shadow-sm">Bestseller</span>
+                            </div>
+                            
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-2xl font-semibold">Caramel Macchiato</h3>
+                                <span class="font-sans text-xl font-bold">$6.50</span>
+                            </div>
+                            
+                            <p class="text-brand-primary/60 text-sm mb-8 flex-grow font-medium leading-relaxed">
+                                Ethiopian single-origin espresso, steamed organic oat milk, and a house-made Madagascar vanilla caramel drizzle.
+                            </p>
+                            
+                            <button class="w-full py-4 border border-brand-primary/20 rounded-full font-bold text-sm uppercase tracking-wider group-hover:bg-brand-primary group-hover:text-brand-accent group-hover:border-transparent transition-all duration-300">
+                                Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="gsap-card group relative">
+                        <div class="absolute inset-0 bg-brand-primary/5 rounded-[32px] transform group-hover:-translate-y-4 group-hover:scale-[1.02] transition-all duration-500 ease-out z-0"></div>
+                        <div class="relative z-10 glass-panel rounded-[32px] p-6 shadow-luxury transform transition-transform duration-500 ease-out h-full flex flex-col">
+                            <div class="relative rounded-2xl overflow-hidden mb-8 aspect-[4/3]">
+                                <div class="absolute inset-0 bg-brand-primary/10 group-hover:bg-transparent transition-colors z-10"></div>
+                                <img src="assets/artisan_croissant_1782831977358.png" alt="Artisan Croissant" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-2xl font-semibold">Artisan Croissant</h3>
+                                <span class="font-sans text-xl font-bold">$4.50</span>
+                            </div>
+                            
+                            <p class="text-brand-primary/60 text-sm mb-8 flex-grow font-medium leading-relaxed">
+                                Laminated with French AOP butter, baked fresh hourly for the perfect shatter and honeycomb crumb.
+                            </p>
+                            
+                            <button class="w-full py-4 border border-brand-primary/20 rounded-full font-bold text-sm uppercase tracking-wider group-hover:bg-brand-primary group-hover:text-brand-accent group-hover:border-transparent transition-all duration-300">
+                                Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="gsap-card group relative">
+                        <div class="absolute inset-0 bg-brand-primary/5 rounded-[32px] transform group-hover:-translate-y-4 group-hover:scale-[1.02] transition-all duration-500 ease-out z-0"></div>
+                        <div class="relative z-10 glass-panel rounded-[32px] p-6 shadow-luxury transform transition-transform duration-500 ease-out h-full flex flex-col">
+                            <div class="relative rounded-2xl overflow-hidden mb-8 aspect-[4/3]">
+                                <div class="absolute inset-0 bg-brand-primary/10 group-hover:bg-transparent transition-colors z-10"></div>
+                                <img src="assets/chocolate_cake_1782831992864.png" alt="Dark Chocolate Cake" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                <span class="absolute top-4 left-4 z-20 bg-brand-accent text-brand-primary text-xs font-bold px-4 py-1.5 rounded-full shadow-sm">Chef's Pick</span>
+                            </div>
+                            
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-2xl font-semibold">Valrhona Truffle Cake</h3>
+                                <span class="font-sans text-xl font-bold">$8.00</span>
+                            </div>
+                            
+                            <p class="text-brand-primary/60 text-sm mb-8 flex-grow font-medium leading-relaxed">
+                                A decadent multi-layered entremet crafted with 70% single-estate dark chocolate and espresso ganache.
+                            </p>
+                            
+                            <button class="w-full py-4 border border-brand-primary/20 rounded-full font-bold text-sm uppercase tracking-wider group-hover:bg-brand-primary group-hover:text-brand-accent group-hover:border-transparent transition-all duration-300">
+                                Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Testimonials -->
+        <section id="testimonials" class="py-32 px-4 md:px-8 bg-brand-primary/5">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="text-center mb-20 gsap-reveal">
+                    <p class="text-xs font-bold tracking-[0.2em] uppercase mb-4 opacity-60">Praise</p>
+                    <h2 class="font-serif text-4xl md:text-5xl mb-4">A Taste of <span class="italic">Perfection</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Review 1 -->
+                    <div class="gsap-reveal glass-panel p-10 rounded-[32px] shadow-luxury">
+                        <div class="flex items-center gap-1 text-[#C69C6D] mb-6">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-brand-primary/80 font-serif italic text-lg leading-relaxed mb-8">
+                            "A sanctuary of taste. The attention to detail in their pour-over execution is unmatched anywhere else in the city. Truly a luxury experience."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Eleanor R." class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-bold text-sm tracking-wide">Eleanor R.</h4>
+                                <p class="text-xs text-brand-primary/50 uppercase tracking-widest mt-1">Local Guide</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="gsap-reveal delay-100 glass-panel p-10 rounded-[32px] shadow-luxury">
+                        <div class="flex items-center gap-1 text-[#C69C6D] mb-6">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-brand-primary/80 font-serif italic text-lg leading-relaxed mb-8">
+                            "The Valrhona Truffle Cake paired with their signature single-origin espresso is a masterclass in culinary balance. Elegant and refined."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Marcus T." class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-bold text-sm tracking-wide">Marcus T.</h4>
+                                <p class="text-xs text-brand-primary/50 uppercase tracking-widest mt-1">Food Critic</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="gsap-reveal delay-200 glass-panel p-10 rounded-[32px] shadow-luxury">
+                        <div class="flex items-center gap-1 text-[#C69C6D] mb-6">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="text-brand-primary/80 font-serif italic text-lg leading-relaxed mb-8">
+                            "More than just coffee, it's an immersive aesthetic journey. The ambiance, the aroma, and the artistry of the baristas keep me coming back."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Sophia M." class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-bold text-sm tracking-wide">Sophia M.</h4>
+                                <p class="text-xs text-brand-primary/50 uppercase tracking-widest mt-1">Connoisseur</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram/Lifestyle Gallery (Masonry) -->
+        <section id="gallery" class="py-32 px-4 md:px-8">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="text-center mb-16 gsap-reveal">
+                    <p class="text-xs font-bold tracking-[0.2em] uppercase mb-4 opacity-60">The Experience</p>
+                    <h2 class="font-serif text-4xl md:text-5xl mb-4">Life at <span class="italic">Nightbucks</span></h2>
+                    <a href="#" class="inline-flex items-center gap-2 font-bold hover:opacity-60 transition-opacity">
+                        @nightbucks_official <span class="material-symbols-outlined text-sm">north_east</span>
+                    </a>
+                </div>
+
+                <!-- CSS Columns Masonry -->
+                <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+                    <div class="gsap-gallery break-inside-avoid overflow-hidden rounded-[24px] group">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cafe interior" class="w-full transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="gsap-gallery break-inside-avoid overflow-hidden rounded-[24px] group">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Espresso extraction" class="w-full transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="gsap-gallery break-inside-avoid overflow-hidden rounded-[24px] group">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Latte art" class="w-full transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="gsap-gallery break-inside-avoid overflow-hidden rounded-[24px] group">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Coffee beans" class="w-full transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="gsap-gallery break-inside-avoid overflow-hidden rounded-[24px] group">
+                        <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=800&q=80" alt="Barista working" class="w-full transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="gsap-gallery break-inside-avoid overflow-hidden rounded-[24px] group">
+                        <img src="https://images.unsplash.com/photo-1495474472201-44401d22b64e?auto=format&fit=crop&w=800&q=80" alt="Coffee cup on table" class="w-full transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservation Section -->
+        <section id="reserve" class="py-32 px-4 md:px-8">
+            <div class="max-w-[1200px] mx-auto bg-brand-primary text-brand-accent rounded-[40px] p-8 md:p-20 relative overflow-hidden shadow-2xl">
+                <!-- Decorative background elements -->
+                <div class="absolute inset-0 opacity-[0.03] bg-[url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center"></div>
                 
-                <div class="flex flex-wrap justify-center lg:justify-start gap-4 md:gap-6" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full glass-card flex items-center justify-center hover:-translate-y-2 transition-transform cursor-pointer">
-                        <span class="material-symbols-outlined">local_cafe</span>
+                <div class="relative z-10 flex flex-col lg:flex-row gap-20">
+                    <div class="w-full lg:w-5/12 flex flex-col justify-between gsap-reveal">
+                        <div>
+                            <p class="text-brand-accent/50 text-xs font-bold tracking-[0.2em] uppercase mb-6">Reservations</p>
+                            <h2 class="font-serif text-4xl md:text-6xl mb-8 leading-tight text-balance">
+                                Secure Your <br><span class="italic text-brand-bg2">Moment.</span>
+                            </h2>
+                            <p class="text-brand-accent/70 text-lg font-medium leading-relaxed mb-12">
+                                For intimate gatherings, business meetings, or quiet mornings of reflection. Experience our impeccable service in a reserved setting.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <p class="text-brand-accent/90"><strong class="block text-brand-bg2 mb-1 font-serif text-xl">Address</strong> 123 High Street, Velvet District, NY</p>
+                            <p class="text-brand-accent/90"><strong class="block text-brand-bg2 mb-1 font-serif text-xl">Hours</strong> Mon-Sun, 7:00 AM — 9:00 PM</p>
+                        </div>
                     </div>
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full glass-card flex items-center justify-center hover:-translate-y-2 transition-transform cursor-pointer">
-                        <span class="material-symbols-outlined">blender</span>
-                    </div>
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full glass-card flex items-center justify-center hover:-translate-y-2 transition-transform cursor-pointer">
-                        <span class="material-symbols-outlined">emoji_food_beverage</span>
-                    </div>
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full glass-card flex items-center justify-center hover:-translate-y-2 transition-transform cursor-pointer">
-                        <span class="material-symbols-outlined">coffee_maker</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="w-full lg:w-1/2 relative lg:absolute right-0 top-0 lg:top-[-40%] z-0 flex justify-center lg:justify-end mt-12 lg:mt-0" data-aos="zoom-in" data-aos-duration="1500">
-                <img src="assets/hero_latte_1782831465445.png" alt="Perfect Latte Art" class="w-[300px] md:w-[500px] lg:w-[800px] max-w-none rounded-full shadow-2xl floating lg:translate-x-1/4">
-            </div>
-        </section>
 
-        <!-- Expanded Menu Section -->
-        <section class="mb-24 md:mb-40" data-aos="fade-up">
-            <div class="text-center mb-12 md:mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Specialties</h2>
-                <p class="opacity-70 max-w-lg mx-auto text-sm md:text-base">Discover our handcrafted beverages and artisanal pastries, made fresh daily.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-                <!-- Macchiato -->
-                <div class="glass-card rounded-[2rem] p-6 shadow-glass hover:-translate-y-4 transition-transform" data-aos="fade-up" data-aos-delay="100">
-                    <img src="assets/caramel_macchiato_1782831963593.png" alt="Caramel Macchiato" class="w-full h-48 md:h-64 object-cover rounded-2xl mb-6 shadow-lg">
-                    <h3 class="font-bold text-xl mb-2">Caramel Macchiato</h3>
-                    <p class="text-xs opacity-70 mb-4">Espresso with vanilla syrup, milk and caramel drizzle</p>
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-lg">$4.50</span>
-                        <button class="bg-brand-dark text-white p-2 rounded-full hover:scale-110 transition-transform"><span class="material-symbols-outlined">add</span></button>
-                    </div>
-                </div>
+                    <div class="w-full lg:w-7/12 gsap-reveal delay-200">
+                        <form class="space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="flex flex-col">
+                                    <label class="text-xs uppercase tracking-widest text-brand-accent/50 font-bold mb-2">Full Name</label>
+                                    <input type="text" class="input-luxury text-brand-accent border-brand-accent/30 focus:border-brand-bg2 placeholder:text-brand-accent/30" placeholder="Jane Doe">
+                                </div>
+                                <div class="flex flex-col">
+                                    <label class="text-xs uppercase tracking-widest text-brand-accent/50 font-bold mb-2">Email Address</label>
+                                    <input type="email" class="input-luxury text-brand-accent border-brand-accent/30 focus:border-brand-bg2 placeholder:text-brand-accent/30" placeholder="jane@example.com">
+                                </div>
+                            </div>
 
-                <!-- Croissant -->
-                <div class="glass-card rounded-[2rem] p-6 shadow-glass hover:-translate-y-4 transition-transform" data-aos="fade-up" data-aos-delay="200">
-                    <img src="assets/artisan_croissant_1782831977358.png" alt="Artisan Croissant" class="w-full h-48 md:h-64 object-cover rounded-2xl mb-6 shadow-lg">
-                    <h3 class="font-bold text-xl mb-2">Artisan Croissant</h3>
-                    <p class="text-xs opacity-70 mb-4">Flaky, golden-brown butter croissant baked fresh</p>
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-lg">$3.00</span>
-                        <button class="bg-brand-dark text-white p-2 rounded-full hover:scale-110 transition-transform"><span class="material-symbols-outlined">add</span></button>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="flex flex-col">
+                                    <label class="text-xs uppercase tracking-widest text-brand-accent/50 font-bold mb-2">Guests</label>
+                                    <select class="input-luxury text-brand-accent border-brand-accent/30 focus:border-brand-bg2 appearance-none cursor-pointer">
+                                        <option value="1" class="text-brand-primary">1 Person</option>
+                                        <option value="2" class="text-brand-primary">2 People</option>
+                                        <option value="3" class="text-brand-primary">3 People</option>
+                                        <option value="4" class="text-brand-primary">4+ People</option>
+                                    </select>
+                                </div>
+                                <div class="flex flex-col">
+                                    <label class="text-xs uppercase tracking-widest text-brand-accent/50 font-bold mb-2">Date</label>
+                                    <input type="date" class="input-luxury text-brand-accent border-brand-accent/30 focus:border-brand-bg2">
+                                </div>
+                                <div class="flex flex-col">
+                                    <label class="text-xs uppercase tracking-widest text-brand-accent/50 font-bold mb-2">Time</label>
+                                    <input type="time" class="input-luxury text-brand-accent border-brand-accent/30 focus:border-brand-bg2">
+                                </div>
+                            </div>
+                            
+                            <div class="pt-8 magnetic-wrap">
+                                <button type="button" class="magnetic-item bg-brand-bg2 text-brand-primary px-12 py-5 rounded-full font-bold shadow-lg hover:bg-white transition-colors flex items-center gap-4 group">
+                                    Request Reservation
+                                    <span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                </button>
+                            </div>
+                        </form>
                     </div>
-                </div>
-
-                <!-- Chocolate Cake -->
-                <div class="glass-card rounded-[2rem] p-6 shadow-glass hover:-translate-y-4 transition-transform" data-aos="fade-up" data-aos-delay="300">
-                    <img src="assets/chocolate_cake_1782831992864.png" alt="Dark Chocolate Cake" class="w-full h-48 md:h-64 object-cover rounded-2xl mb-6 shadow-lg">
-                    <h3 class="font-bold text-xl mb-2">Dark Chocolate Cake</h3>
-                    <p class="text-xs opacity-70 mb-4">Decadent multi-layered rich dark chocolate cake</p>
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-lg">$5.50</span>
-                        <button class="bg-brand-dark text-white p-2 rounded-full hover:scale-110 transition-transform"><span class="material-symbols-outlined">add</span></button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Classics Menu & Info 1 Section -->
-        <section class="flex flex-col-reverse lg:flex-row items-center gap-16 mb-24 md:mb-40 relative z-10">
-            <!-- Glass Cards -->
-            <div class="w-full lg:w-1/2 relative h-auto lg:h-[450px] flex flex-col md:flex-row lg:block justify-center items-center gap-12 mt-12 lg:mt-0" data-aos="fade-up" data-aos-delay="200">
-                <!-- Americano Card -->
-                <div class="glass-card rounded-[2rem] p-6 w-full max-w-[280px] relative lg:absolute lg:left-0 lg:top-10 shadow-glass z-20 floating mx-auto lg:mx-0 mt-16 lg:mt-0">
-                    <div class="flex justify-center -mt-24 mb-4">
-                        <img src="assets/americano_1782831488757.png" alt="Americano" class="w-40 h-40 md:w-48 md:h-48 rounded-full shadow-lg object-cover">
-                    </div>
-                    <h3 class="font-bold text-xl mb-2 text-center lg:text-left">Americano</h3>
-                    <p class="text-xs opacity-70 mb-6 text-center lg:text-left">100% Natural Arabica or Robusta, 30 ml cup</p>
-                    <div class="flex justify-between items-center mb-6 px-4">
-                        <button class="hover:scale-110 transition-transform"><span class="material-symbols-outlined">shopping_cart</span></button>
-                        <button class="hover:scale-110 transition-transform"><span class="material-symbols-outlined">favorite_border</span></button>
-                    </div>
-                    <div class="flex justify-center">
-                        <span class="bg-brand-dark text-white px-6 py-2 rounded-full text-sm font-semibold">$2.50</span>
-                    </div>
-                </div>
-
-                <!-- Cappuccino Card -->
-                <div class="glass-card rounded-[2rem] p-6 w-full max-w-[280px] relative lg:absolute lg:left-64 lg:top-0 shadow-glass z-10 floating-delayed mx-auto lg:mx-0 mt-16 md:mt-0">
-                    <div class="flex justify-center -mt-24 mb-4">
-                        <img src="assets/cappuccino_1782831497866.png" alt="Cappuccino" class="w-40 h-40 md:w-48 md:h-48 rounded-full shadow-lg object-cover">
-                    </div>
-                    <h3 class="font-bold text-xl mb-2 text-center lg:text-left">Cappuccino</h3>
-                    <p class="text-xs opacity-70 mb-6 text-center lg:text-left">Coffee 50%, milk 50%, 280 ml</p>
-                    <div class="flex justify-between items-center mb-6 px-4">
-                        <button class="hover:scale-110 transition-transform"><span class="material-symbols-outlined">shopping_cart</span></button>
-                        <button class="hover:scale-110 transition-transform"><span class="material-symbols-outlined">favorite_border</span></button>
-                    </div>
-                    <div class="flex justify-center">
-                        <span class="bg-brand-dark text-white px-6 py-2 rounded-full text-sm font-semibold">$3.50</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Info Text -->
-            <div class="w-full lg:w-1/2 pl-0 lg:pl-16 text-center lg:text-left" data-aos="fade-down">
-                <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-6">
-                    Lorem Ipsum is<br>simply dummy text of
-                </h2>
-                <p class="text-sm opacity-80 mb-8 max-w-md mx-auto lg:mx-0 leading-relaxed">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.
-                </p>
-                <button class="bg-brand-dark text-white px-8 py-3 rounded-full text-sm font-medium hover:scale-105 transition-transform shadow-lg">
-                    Learn More
-                </button>
-            </div>
-        </section>
-
-        <!-- Info 2 & Beans Section -->
-        <section class="flex flex-col-reverse lg:flex-row items-center gap-16 mb-24 md:mb-40 relative z-10">
-            <!-- Info Text -->
-            <div class="w-full lg:w-1/2 pr-0 lg:pr-16 text-center lg:text-left" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-6">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                </h2>
-                <p class="text-sm opacity-80 mb-8 max-w-md mx-auto lg:mx-0 leading-relaxed">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-                </p>
-                <button class="bg-brand-dark text-white px-8 py-3 rounded-full text-sm font-medium hover:scale-105 transition-transform shadow-lg">
-                    Learn More
-                </button>
-            </div>
-
-            <!-- Beans Image -->
-            <div class="w-full lg:w-1/2 relative flex justify-center" data-aos="zoom-in">
-                <img src="assets/scattered_beans_1782831509052.png" alt="Coffee and Beans" class="w-72 h-72 md:w-96 md:h-96 object-cover rounded-full shadow-2xl floating">
-                <!-- Price Tag -->
-                <div class="absolute top-10 md:top-20 right-4 md:right-10 glass-card px-4 py-2 md:px-6 md:py-3 rounded-full shadow-xl">
-                    <span class="font-bold text-base md:text-lg">$2.50</span>
                 </div>
             </div>
         </section>
 
-
-
-        <!-- Reservation & Footer Line -->
-        <section class="border-t border-brand-dark/20 pt-12 md:pt-16 mb-12 md:mb-16" data-aos="fade-up">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 text-center md:text-left">
-                <div>
-                    <p class="text-xs tracking-[0.2em] uppercase opacity-70 mb-2">Let's Talk</p>
-                    <h2 class="text-2xl md:text-3xl font-bold">Want to Reserve a Table?</h2>
-                </div>
-                <button class="bg-brand-dark text-white px-8 py-3 md:px-10 md:py-4 rounded-full font-medium shadow-xl hover:scale-105 transition-transform w-full md:w-auto">
-                    Contact Now
-                </button>
-            </div>
-        </section>
-
-        <p class="text-xs opacity-70 max-w-4xl mx-auto md:mx-0 mb-16 md:mb-24 leading-relaxed text-center md:text-left" data-aos="fade-up" data-aos-delay="100">
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-        </p>
-
-        <!-- Footer -->
-        <footer class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 pb-12 text-sm text-center md:text-left" data-aos="fade-in" data-aos-delay="200">
-            <div>
-                <div class="flex justify-center md:justify-start items-center gap-2 font-bold text-xl tracking-tight mb-2">
-                    Nightbucks <span class="material-symbols-outlined text-2xl">coffee</span>
-                </div>
-                <p class="text-xs opacity-70">Wake up to something special.</p>
-            </div>
-            
-            <div>
-                <h4 class="font-bold text-lg mb-4 md:mb-6">Our Services</h4>
-                <ul class="space-y-3 md:space-y-4 opacity-80">
-                    <li><a href="#" class="hover:underline">Pricing</a></li>
-                    <li><a href="#" class="hover:underline">Tracking</a></li>
-                    <li><a href="#" class="hover:underline">Report a Bug</a></li>
-                    <li><a href="#" class="hover:underline">Terms of Services</a></li>
-                </ul>
-            </div>
-            
-            <div>
-                <h4 class="font-bold text-lg mb-4 md:mb-6">Our Company</h4>
-                <ul class="space-y-3 md:space-y-4 opacity-80">
-                    <li><a href="#" class="hover:underline">Pricing</a></li>
-                    <li><a href="#" class="hover:underline">Tracking</a></li>
-                    <li><a href="#" class="hover:underline">Report a Bug</a></li>
-                    <li><a href="#" class="hover:underline">Terms of Services</a></li>
-                </ul>
-            </div>
-            
-            <div>
-                <h4 class="font-bold text-lg mb-4 md:mb-6">Address</h4>
-                <p class="opacity-80 leading-relaxed max-w-xs mx-auto md:mx-0">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                </p>
-            </div>
-        </footer>
     </main>
 
-    <!-- decorative floating beans background -->
-    <div class="hidden md:block fixed top-20 left-10 opacity-10 pointer-events-none text-4xl">☕</div>
-    <div class="hidden md:block fixed bottom-40 right-20 opacity-10 pointer-events-none text-2xl">🫘</div>
-    <div class="hidden md:block fixed top-1/2 left-1/4 opacity-10 pointer-events-none text-3xl">☕</div>
+    <!-- Footer -->
+    <footer class="pt-24 pb-12 px-8 md:px-16 border-t border-brand-primary/10">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-20">
+                
+                <div class="md:col-span-12 lg:col-span-5">
+                    <div class="font-serif italic font-bold text-4xl tracking-tight mb-8">
+                        Nightbucks.
+                    </div>
+                    <p class="text-brand-primary/70 max-w-md leading-relaxed font-medium mb-10">
+                        Redefining the coffee landscape through meticulous sourcing, precision roasting, and an unwavering commitment to luxury hospitality.
+                    </p>
+                    
+                    <form class="flex flex-col sm:flex-row gap-4 max-w-md">
+                        <input type="email" placeholder="Join our newsletter" class="flex-grow bg-transparent border-b border-brand-primary/30 py-3 focus:outline-none focus:border-brand-primary font-medium placeholder:text-brand-primary/40">
+                        <button class="font-bold uppercase tracking-wider text-sm hover:opacity-60 transition-opacity">Subscribe</button>
+                    </form>
+                </div>
 
-    <!-- AOS Animation JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+                <div class="md:col-span-4 lg:col-span-2 lg:col-start-7">
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6 opacity-50">Explore</h4>
+                    <ul class="space-y-4 font-medium">
+                        <li><a href="#" class="hover:opacity-60 transition-opacity">Our Menu</a></li>
+                        <li><a href="#" class="hover:opacity-60 transition-opacity">The Roastery</a></li>
+                        <li><a href="#" class="hover:opacity-60 transition-opacity">Wholesale</a></li>
+                        <li><a href="#" class="hover:opacity-60 transition-opacity">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 lg:col-span-2">
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6 opacity-50">Social</h4>
+                    <ul class="space-y-4 font-medium">
+                        <li><a href="#" class="hover:opacity-60 transition-opacity flex items-center gap-2">Instagram <span class="material-symbols-outlined text-[10px]">north_east</span></a></li>
+                        <li><a href="#" class="hover:opacity-60 transition-opacity flex items-center gap-2">Twitter <span class="material-symbols-outlined text-[10px]">north_east</span></a></li>
+                        <li><a href="#" class="hover:opacity-60 transition-opacity flex items-center gap-2">Facebook <span class="material-symbols-outlined text-[10px]">north_east</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="md:col-span-4 lg:col-span-2">
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6 opacity-50">Legal</h4>
+                    <ul class="space-y-4 font-medium">
+                        <li><a href="#" class="hover:opacity-60 transition-opacity">Privacy</a></li>
+                        <li><a href="#" class="hover:opacity-60 transition-opacity">Terms</a></li>
+                        <li><a href="#" class="hover:opacity-60 transition-opacity">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-brand-primary/10 text-xs font-bold uppercase tracking-widest opacity-40">
+                <p>&copy; 2026 Nightbucks.</p>
+                <p class="mt-4 md:mt-0">Crafted with precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            AOS.init({
-                duration: 1000,
-                once: true,
-                offset: 50
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Navbar Blur Effect on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-panel');
+                    navbar.classList.remove('py-6');
+                    navbar.classList.add('py-4');
+                } else {
+                    navbar.classList.remove('glass-panel');
+                    navbar.classList.add('py-6');
+                    navbar.classList.remove('py-4');
+                }
+            });
+
+            // Hero Animations
+            gsap.from(".gsap-hero", {
+                y: 50,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "power4.out",
+                delay: 0.2
+            });
+
+            // Floating Hero Image Parallax & Entry
+            gsap.from("#hero-img-wrap", {
+                scale: 0.8,
+                opacity: 0,
+                duration: 1.5,
+                ease: "power4.out",
+                delay: 0.4
             });
             
-            // Mobile Menu Toggle
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const menuIcon = menuBtn.querySelector('span');
+            // Continuous Float
+            gsap.to("#hero-img-wrap", {
+                y: -25,
+                duration: 4,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: -1
+            });
+
+            // General Reveal Animation (Fade up)
+            gsap.utils.toArray('.gsap-reveal').forEach(elem => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 85%",
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+
+            // Staggered Cards Reveal (Menu)
+            gsap.from(".gsap-card", {
+                scrollTrigger: {
+                    trigger: "#menu",
+                    start: "top 75%",
+                },
+                y: 60,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.15,
+                ease: "power3.out"
+            });
+
+            // Staggered Gallery Reveal
+            gsap.from(".gsap-gallery", {
+                scrollTrigger: {
+                    trigger: "#gallery",
+                    start: "top 75%",
+                },
+                scale: 0.9,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power3.out"
+            });
+
+            // Parallax Story Image
+            gsap.to("#story-img", {
+                scrollTrigger: {
+                    trigger: "#story",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                },
+                y: 100, // Move down as user scrolls down
+                ease: "none"
+            });
+
+            // Magnetic Buttons Effect
+            const magneticWraps = document.querySelectorAll('.magnetic-wrap');
             
-            let isMenuOpen = false;
-            
-            menuBtn.addEventListener('click', () => {
-                isMenuOpen = !isMenuOpen;
-                if (isMenuOpen) {
-                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
-                    mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
-                    menuIcon.textContent = 'close';
-                } else {
-                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
-                    mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
-                    menuIcon.textContent = 'menu';
-                }
+            magneticWraps.forEach(wrap => {
+                const item = wrap.querySelector('.magnetic-item');
+                
+                wrap.addEventListener('mousemove', (e) => {
+                    const rect = wrap.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    gsap.to(item, {
+                        x: x * 0.4,
+                        y: y * 0.4,
+                        duration: 0.5,
+                        ease: "power3.out"
+                    });
+                });
+                
+                wrap.addEventListener('mouseleave', () => {
+                    gsap.to(item, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.7,
+                        ease: "elastic.out(1, 0.3)"
+                    });
+                });
             });
         });
     </script>
